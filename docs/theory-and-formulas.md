@@ -27,13 +27,13 @@ The rules pair an explanation with a quantitative reference. Debaters need to un
 
 ### A common horizon, different stocks
 
-The default valuation horizon is $T=15$ trading sessions. The exported implementation uses a horizon-scale proxy:
+The default valuation horizon is $`T=15`$ trading sessions. The exported implementation uses a horizon-scale proxy:
 
-$$
-s_s=\frac{\operatorname{ATR\%}_{14,s}}{100}\sqrt{T}
-$$
+```math
+s_s=\frac{\mathrm{ATR\%}_{14,s}}{100}\sqrt{T}
+```
 
-Here $s_s$ is the scale for symbol $s$. A quoted ATR of 2.5 means 2.5%, so at 15 sessions the proxy is about 9.68%. The reference scale shared by the utility model is $\sigma_{\mathrm{ref}}=0.08$.
+Here $`s_s`$ is the scale for symbol $`s`$. A quoted ATR of 2.5 means 2.5%, so at 15 sessions the proxy is about 9.68%. The reference scale shared by the utility model is $`\sigma_{\mathrm{ref}}=0.08`$.
 
 Square-root-of-time scaling is motivated by approximately additive return variance. **ATR is a range statistic, not a standard deviation.** This formula supplies a consistent proxy; it does not establish that the resulting number is a calibrated forecast volatility. Recent upstream research compares it with realized volatility and option-implied volatility.
 
@@ -41,14 +41,14 @@ Square-root-of-time scaling is motivated by approximately additive return varian
 
 The single-side cost estimate is:
 
-$$
+```math
 c_{\mathrm{bps}}=b_{\mathrm{venue}}+b_{\mathrm{ADR}}+
-k\frac{\operatorname{ATR\%}_{14}}{\sqrt{\operatorname{ADV}_{\mathrm{USD,M}}}}
-$$
+k\frac{\mathrm{ATR\%}_{14}}{\sqrt{\mathrm{ADV}_{\mathrm{USD,M}}}}
+```
 
-The reference settings are 2 bp for US venues, 4 for Europe/Japan and 5 for Korea; ADRs add 3 bp; $k=10$. ADV is the 20-session median daily traded value in **millions of US dollars**. The volatility input here is the percentage number, such as 2.5, not 0.025. Convert the result to a decimal return with $c=c_{\mathrm{bps}}/10{,}000$.
+The reference settings are 2 bp for US venues, 4 for Europe/Japan and 5 for Korea; ADRs add 3 bp; $`k=10`$. ADV is the 20-session median daily traded value in **millions of US dollars**. The volatility input here is the percentage number, such as 2.5, not 0.025. Convert the result to a decimal return with $`c=c_{\mathrm{bps}}/10{,}000`$.
 
-For a non-ADR US stock with ATR 2.5% and ADV of USD 1 billion, the estimate is $2+10\times2.5/\sqrt{1000}=2.79$ bp. At ADV of USD 25 million, it becomes 7 bp. Less liquidity makes acting more expensive.
+For a non-ADR US stock with ATR 2.5% and ADV of USD 1 billion, the estimate is $`2+10\times2.5/\sqrt{1000}=2.79`$ bp. At ADV of USD 25 million, it becomes 7 bp. Less liquidity makes acting more expensive.
 
 These coefficients are provisional. The inverse-square-root liquidity term is a project heuristic; it is not a complete market-impact model, since it contains no order-size or participation-rate input. Actual fills are needed to calibrate it.
 
@@ -64,11 +64,11 @@ Historical analogues are supporting evidence, not automatic forecasts. Small con
 
 Zealot develops the optimistic case; Reaper tests its realism and the case for realizing gains or reducing exposure. Reaper is not required to be bearish. Both sides face the same evidence burden.
 
-Each maintains a scenario tree whose leaves contain probabilities and terminal prices, plus paths where execution depends on them. Registered effects can move probability between nodes (`p_move`) or split a node into new paths (`split`). After adjudication, code replays the accepted effects to produce $Z'$ and $R'$, preserving total probability:
+Each maintains a scenario tree whose leaves contain probabilities and terminal prices, plus paths where execution depends on them. Registered effects can move probability between nodes (`p_move`) or split a node into new paths (`split`). After adjudication, code replays the accepted effects to produce $`Z'`$ and $`R'`$, preserving total probability:
 
-$$
+```math
 \sum_i p_i=1
-$$
+```
 
 This makes revisions auditable. The arbiter cannot simply rewrite a debater's prices to obtain a preferred answer.
 
@@ -76,36 +76,36 @@ This makes revisions auditable. The arbiter cannot simply rewrite a debater's pr
 
 The adopted forecast is a linear opinion pool, one of the distribution-combination methods studied by [Gneiting & Ranjan](https://arxiv.org/abs/1106.1638):
 
-$$
+```math
 A=wZ'+(1-w)R',\qquad 0\leq w\leq1
-$$
+```
 
-For any event $B$, its probability in the mixture lies between the two source probabilities:
+For any event $`B`$, its probability in the mixture lies between the two source probabilities:
 
-$$
+```math
 \min\{Z'(B),R'(B)\}\leq A(B)\leq\max\{Z'(B),R'(B)\}
-$$
+```
 
-Equal weighting, $w=0.5$, preserves both distributions. It does not average their prices into a single middle outcome: two peaks or a disputed tail can remain visible. The directional tilt $t=2w-1$ ranges from −1 to +1; the rule corpus requires named claim/evidence support when $|t|>0.5$.
+Equal weighting, $`w=0.5`$, preserves both distributions. It does not average their prices into a single middle outcome: two peaks or a disputed tail can remain visible. The directional tilt $`t=2w-1`$ ranges from −1 to +1; the rule corpus requires named claim/evidence support when $`|t|>0.5`$.
 
 The envelope constrains the mixture's probability assignments. It neither proves calibration nor bounds every nonlinear statistic, such as variance, between the two source values. The newer stance mechanism in section 6 also adds a separate arbiter judgment for the simple action card.
 
 ### What does the 0–100 score mean?
 
-With terminal return $r_i=P_{T,i}/P_0-1$, define expected gains and losses:
+With terminal return $`r_i=P_{T,i}/P_0-1`$, define expected gains and losses:
 
-$$
+```math
 G=\sum_i p_i\max(r_i,0),\qquad
 L=\sum_i p_i\max(-r_i,0)
-$$
+```
 
-$$
+```math
 S_{\mathrm{ref}}=100\frac{G}{G+L}
-$$
+```
 
-This is a bounded transformation of the zero-threshold Omega ratio $G/L$. A score of 50 balances expected upside and downside magnitudes. **It is neither a 50% probability of rising nor a 50% portfolio allocation.** If all returns are zero, the implementation assigns 50 by convention.
+This is a bounded transformation of the zero-threshold Omega ratio $`G/L`$. A score of 50 balances expected upside and downside magnitudes. **It is neither a 50% probability of rising nor a 50% portfolio allocation.** If all returns are zero, the implementation assigns 50 by convention.
 
-For example, let $Z'$ put probabilities 0.55 / 0.30 / 0.15 on returns +10% / 0% / −10%, and $R'$ put 0.35 / 0.35 / 0.30 on +8% / −2% / −12%. Their scores are 78.6 and 39.4. An equal-weight mixture has expected return +1.25% and score 58.9; at $w=0.65$, the score becomes 64.7. Mix the distributions first, then derive the score.
+For example, let $`Z'`$ put probabilities 0.55 / 0.30 / 0.15 on returns +10% / 0% / −10%, and $`R'`$ put 0.35 / 0.35 / 0.30 on +8% / −2% / −12%. Their scores are 78.6 and 39.4. An equal-weight mixture has expected return +1.25% and score 58.9; at $`w=0.65`$, the score becomes 64.7. Mix the distributions first, then derive the score.
 
 ## 4. Pricing: make the forecast earn its complexity
 
@@ -113,45 +113,45 @@ For example, let $Z'$ put probabilities 0.55 / 0.30 / 0.15 on returns +10% / 0% 
 
 The December 2 upstream research uses a zero-drift, option-width normal distribution as a demanding machine baseline:
 
-$$
+```math
 R_T\sim\mathcal N(0,\sigma_T^2),\qquad
 \sigma_T=\sigma_{\mathrm{IV,ATM}}\sqrt{T/252}
-$$
+```
 
 ATM IV is annualized, expressed as a decimal. At 32% IV and 15 sessions, the horizon width is about 7.81%. Where usable options are unavailable, realized-volatility and ATR alternatives need their own evaluation.
 
 This bell is a convenient benchmark constructed from IV, **not the full option-implied distribution**. It omits smile/skew and imposes zero drift. Nor does option pricing automatically supply real-world outcome probabilities: risk premia and the distinction between pricing and physical probabilities still matter.
 
-The November 26 public postcheck configuration uses an earlier **three-point ATR reference**, with probabilities 0.25 / 0.50 / 0.25 at −$s_s$ / 0 / +$s_s$. Do not confuse that distribution with a normal bell of standard deviation $s_s$: its own standard deviation is $s_s/\sqrt{2}$. The newer research baseline has not replaced this public configuration.
+The November 26 public postcheck configuration uses an earlier **three-point ATR reference**, with probabilities 0.25 / 0.50 / 0.25 at −$`s_s`$ / 0 / +$`s_s`$. Do not confuse that distribution with a normal bell of standard deviation $`s_s`$: its own standard deviation is $`s_s/\sqrt{2}`$. The newer research baseline has not replaced this public configuration.
 
 ### Adjustments should earn their weight
 
 An upstream research direction asks AI to report a justified change in center, width or shape relative to the baseline, including “no adjustment.” One possible combination is:
 
-$$
+```math
 F_{\mathrm{combined}}=(1-\lambda)F_{\mathrm{baseline}}+\lambda F_{\mathrm{adjusted}}
-$$
+```
 
-Starting with $\lambda=0$ leaves the baseline intact. Positive weight must be earned on held-out outcomes. This is an illustrative research formulation, not a claim that this combination pipeline ships in the public snapshot.
+Starting with $`\lambda=0`$ leaves the baseline intact. Positive weight must be earned on held-out outcomes. This is an illustrative research formulation, not a claim that this combination pipeline ships in the public snapshot.
 
 For a dated catalyst, such as an earnings release, a candidate representation is a conditional mixture:
 
-$$
+```math
 F_{\mathrm{event}}(r)=\sum_{m=1}^{M}q_m
 \Phi\!\left(\frac{r-\delta_m}{\sigma_m}\right),\qquad
 q_m\geq0,\quad\sum_mq_m=1
-$$
+```
 
-Here $\Phi$ is the standard normal CDF. The outcomes are mutually exclusive and collectively exhaustive; $q_m$ is an outcome probability, $\delta_m$ its conditional mean return and $\sigma_m$ its residual uncertainty. This separates an event hypothesis from ordinary price noise. It must also avoid counting event uncertainty twice when IV already reflects the catalyst. Catalyst mixtures and repeated-sample aggregation remain research directions requiring drills.
+Here $`\Phi`$ is the standard normal CDF. The outcomes are mutually exclusive and collectively exhaustive; $`q_m`$ is an outcome probability, $`\delta_m`$ its conditional mean return and $`\sigma_m`$ its residual uncertainty. This separates an event hypothesis from ordinary price noise. It must also avoid counting event uncertainty twice when IV already reflects the catalyst. Catalyst mixtures and repeated-sample aggregation remain research directions requiring drills.
 
 ### A slower reference has a different job
 
 A normalized-earnings valuation can provide longer-horizon context:
 
-$$
-V_{\mathrm{normal}}=\operatorname{EPS}_{\mathrm{normal}}\times
-\operatorname{PE}_{\mathrm{reference}}
-$$
+```math
+V_{\mathrm{normal}}=\mathrm{EPS}_{\mathrm{normal}}\times
+\mathrm{PE}_{\mathrm{reference}}
+```
 
 For cyclical firms, normalized earnings may use a representative through-cycle margin applied to current business scale. This can help explain a holding thesis, but is sensitive to cycle, capital structure and valuation assumptions. Upstream work keeps it as a descriptive slow reference; a discount to that estimate is not, by itself, a buy signal or a reliable ranking across companies.
 
@@ -159,20 +159,20 @@ For cyclical firms, normalized earnings may use a representative through-cycle m
 
 ### A neutral coordinate, not a personal portfolio
 
-The dashboard defines a standardized neutral reference $q=0.5$:
+The dashboard defines a standardized neutral reference $`q=0.5`$:
 
-$$
+```math
 d=q-0.5\in[-0.5,0.5],\qquad x=2|d|\in[0,1]
-$$
+```
 
-Positive $d$ means adding exposure, negative $d$ reducing it, and zero holding. The displayed size $x$ measures participation in a standard unit. An $x$ of 0.2 does **not** instruct a reader to put 20% of their account into the stock.
+Positive $`d`$ means adding exposure, negative $`d`$ reducing it, and zero holding. The displayed size $`x`$ measures participation in a standard unit. An $`x`$ of 0.2 does **not** instruct a reader to put 20% of their account into the stock.
 
-For strategy $\pi$ and path $i$, risk-normalized net payoff is:
+For strategy $`\pi`$ and path $`i`$, risk-normalized net payoff is:
 
-$$
+```math
 W^*_{\pi,i}(d)=\frac{\sigma_{\mathrm{ref}}}{s_s}
 \left[d\,r_{\pi,i}-n_{\mathrm{tx},i}|d|c\right]
-$$
+```
 
 The path return reflects the strategy's entry and exit. A filled action held to the valuation point normally incurs one transaction; a subsequent stop adds another; an unfilled action incurs none. The scale ratio lets different symbols share one utility ruler. Holding has zero incremental payoff in this coordinate, not zero real-world investment risk.
 
@@ -180,40 +180,40 @@ The path return reflects the strategy's entry and exit. A filled action held to 
 
 Before utility sizing on the tree-driven route, the implementation shifts filled path returns toward zero:
 
-$$
+```math
 \widetilde r_i=r_i-(1-\kappa)\bar r_{\mathrm{filled}},\qquad\kappa=0.33
-$$
+```
 
-The conditional mean becomes $\kappa\bar r_{\mathrm{filled}}$ while dispersion among filled paths is preserved. Unfilled paths stay at zero. Costs are then charged in the payoff calculation. The value 0.33 is a provisional confidence convention, not a measured universal reliability coefficient.
+The conditional mean becomes $`\kappa\bar r_{\mathrm{filled}}`$ while dispersion among filled paths is preserved. Unfilled paths stay at zero. Costs are then charged in the payoff calculation. The value 0.33 is a provisional confidence convention, not a measured universal reliability coefficient.
 
 ### Certainty equivalent: what certain payoff would feel equivalent?
 
 The model uses exponential utility, with constant absolute risk aversion (CARA):
 
-$$
-\operatorname{CE}_{\pi}(d)=-\frac1\gamma
+```math
+\mathrm{CE}_{\pi}(d)=-\frac1\gamma
 \log\left(\sum_i p_i\exp[-\gamma W^*_{\pi,i}(d)]\right)
-$$
+```
 
-Code maximizes CE over admissible sizes and compares candidate actions. Higher CE is better under this declared utility; larger $\gamma$ penalizes downside uncertainty more strongly.
+Code maximizes CE over admissible sizes and compares candidate actions. Higher CE is better under this declared utility; larger $`\gamma`$ penalizes downside uncertainty more strongly.
 
-The configured $\gamma=6.25$ has an interpretable anchor. In a fee-free normal-return example on the reference scale, a mean of 2% and standard deviation of 8% give:
+The configured $`\gamma=6.25`$ has an interpretable anchor. In a fee-free normal-return example on the reference scale, a mean of 2% and standard deviation of 8% give:
 
-$$
+```math
 d^*=\frac{\mu}{\gamma\sigma^2}
 =\frac{0.02}{6.25\times0.08^2}=0.5,\qquad x^*=1
-$$
+```
 
 This is a preference anchor before mean shrinkage, costs and later sizing adjustments. It is not a claim that those forecast moments will always produce a full-size live card.
 
 For small risks, the second-order approximation is:
 
-$$
-\operatorname{CE}(d)\approx d\mu-\frac\gamma2d^2\sigma^2,
-\qquad\operatorname{CE}(d^*)\approx\frac{\mu^2}{2\gamma\sigma^2}
-$$
+```math
+\mathrm{CE}(d)\approx d\mu-\frac\gamma2d^2\sigma^2,
+\qquad\mathrm{CE}(d^*)\approx\frac{\mu^2}{2\gamma\sigma^2}
+```
 
-It is exact for normally distributed linear payoffs without costs or binding constraints. The inverse-variance sizing resembles mean–variance and small-return Kelly reasoning, but exponential utility is not log utility: $\gamma=6.25$ does not generally make this system “one-sixth Kelly.” Also distinguish the signed coordinate $d$ from displayed size $x=2|d|$.
+It is exact for normally distributed linear payoffs without costs or binding constraints. The inverse-variance sizing resembles mean–variance and small-return Kelly reasoning, but exponential utility is not log utility: $`\gamma=6.25`$ does not generally make this system “one-sixth Kelly.” Also distinguish the signed coordinate $`d`$ from displayed size $`x=2|d|`$.
 
 ## 6. New upstream actions: a quiet band and two views
 
@@ -221,13 +221,13 @@ It is exact for normally distributed linear payoffs without costs or binding con
 
 ### Hold when the advantage is too small
 
-The newer comparison includes neutral holding in the tie band. With $h=0.000125$:
+The newer comparison includes neutral holding in the tie band. With $`h=0.000125`$:
 
-$$
-\operatorname{CE}_{\mathrm{best}}\leq h\quad\Longrightarrow\quad\text{hold}
-$$
+```math
+\mathrm{CE}_{\mathrm{best}}\leq h\quad\Longrightarrow\quad\text{hold}
+```
 
-This threshold is in normalized CE units, not a raw stock-return hurdle. The public snapshot has $h=0.0005$ as an action tie tolerance and does not contain the newer `neutral_in_tie` gate. Identical parameter names do not imply identical decision rules.
+This threshold is in normalized CE units, not a raw stock-return hurdle. The public snapshot has $`h=0.0005`$ as an action tie tolerance and does not contain the newer `neutral_in_tie` gate. Identical parameter names do not imply identical decision rules.
 
 The newer candidate set answers the present question—add now, reduce now, or hold. Conditional breakout/pullback entries are excluded; reaching a relevant level is a reason to reassess. A stop attached to an immediate action is a separate issue.
 
@@ -235,13 +235,13 @@ The newer candidate set answers the present question—add now, reduce now, or h
 
 For an action that survives comparison, the newer sizing rule applies:
 
-$$
+```math
 x_{\mathrm{reported}}=x_{\mathrm{selected}}
-\left(1-\sqrt{\frac{h}{\operatorname{CE}_{\mathrm{best}}}}\right),
-\qquad\operatorname{CE}_{\mathrm{best}}>h
-$$
+\left(1-\sqrt{\frac{h}{\mathrm{CE}_{\mathrm{best}}}}\right),
+\qquad\mathrm{CE}_{\mathrm{best}}>h
+```
 
-Here $x_{\mathrm{selected}}$ is the selected action's size before this adjustment; the denominator uses the best eligible action's CE. Just above the threshold, participation is small. At $\operatorname{CE}_{\mathrm{best}}=4h$, the multiplier is 0.5.
+Here $`x_{\mathrm{selected}}`$ is the selected action's size before this adjustment; the denominator uses the best eligible action's CE. Just above the threshold, participation is small. At $`\mathrm{CE}_{\mathrm{best}}=4h`$, the multiplier is 0.5.
 
 The intuition comes from the unconstrained quadratic approximation, where optimal CE grows with the square of the mean edge. Subtracting the threshold-equivalent edge gives this multiplier. Applying it to discrete, bounded, cost-bearing strategies is a deliberate sizing convention, not an exact solution to every transaction-cost problem. It smooths the sizing gate but cannot eliminate every discontinuity in strategy selection.
 
@@ -249,7 +249,7 @@ The intuition comes from the unconstrained quadratic approximation, where optima
 
 The full card retains the scenario tree's directional mean, confidence shrinkage and path/stop calculations. The simple card—the slower, monthly line—uses an adjudicated holding-thesis stance:
 
-| Stance | Meaning | Sign $a$ |
+| Stance | Meaning | Sign $`a`$ |
 | --- | --- | --- |
 | Reinforced | Evidence strengthens the holding thesis | +1 |
 | Intact | The thesis remains intact | 0 |
@@ -258,11 +258,11 @@ The full card retains the scenario tree's directional mean, confidence shrinkage
 
 Both reinforcement and impairment require evidence under symmetric standards. On the simple route, filled path returns are re-centered and shifted:
 
-$$
+```math
 r'_i=r_i-\bar r_{\mathrm{filled}}+a\,(0.06\,\sigma_{\mathrm{tree}})
-$$
+```
 
-Here $\sigma_{\mathrm{tree}}$ is the terminal-return standard deviation. This transformation replaces ordinary mean shrinkage on that route; it is not followed by another multiplication by 0.33. Costs, CE and the soft sizing rule still apply. The published tree and composite score remain unchanged.
+Here $`\sigma_{\mathrm{tree}}`$ is the terminal-return standard deviation. This transformation replaces ordinary mean shrinkage on that route; it is not followed by another multiplication by 0.33. Costs, CE and the soft sizing rule still apply. The published tree and composite score remain unchanged.
 
 The 0.06 coefficient is a provisional mapping from an evidence judgment to participation. It does not establish that stance predicts returns or guarantee a particular size across all distributions. That question belongs in the next drills and postchecks.
 
@@ -272,34 +272,34 @@ A **drill** freezes what could have been known at a historical date, runs the re
 
 ### Score the whole forecast
 
-For predictive CDF $F$ and observed return $y$, the continuous ranked probability score is:
+For predictive CDF $`F`$ and observed return $`y`$, the continuous ranked probability score is:
 
-$$
-\operatorname{CRPS}(F,y)=\int_{-\infty}^{\infty}
+```math
+\mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}
 \left[F(z)-\mathbf1\{z\geq y\}\right]^2\,dz
-$$
+```
 
-Equivalently, with independent $X,X'$ drawn from $F$:
+Equivalently, with independent $`X,X'`$ drawn from $`F`$:
 
-$$
-\operatorname{CRPS}(F,y)=\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|
-$$
+```math
+\mathrm{CRPS}(F,y)=\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|
+```
 
 Lower is better. Scores computed on decimal returns become basis points after multiplying by 10,000. Strict propriety means the true distribution minimizes **expected** score under the usual finite-moment conditions; a single realized score cannot prove a forecast was truthful or correct. See [Gneiting & Raftery (2007)](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf), using the loss orientation here (lower is better), rather than the paper's reward orientation.
 
 Across the same evaluation cases, a relative skill score is:
 
-$$
-\operatorname{Skill}=1-
-\frac{\overline{\operatorname{CRPS}}(A)}{\overline{\operatorname{CRPS}}(B)}
-$$
+```math
+\mathrm{Skill}=1-
+\frac{\overline{\mathrm{CRPS}}(A)}{\overline{\mathrm{CRPS}}(B)}
+```
 
-The baseline $B$ and sample must be named, and the denominator positive. Positive skill means improvement over that baseline. To isolate the arbiter's weighting contribution, compare the adopted mixture with an equal-weight mixture of the **same revised trees**:
+The baseline $`B`$ and sample must be named, and the denominator positive. Positive skill means improvement over that baseline. To isolate the arbiter's weighting contribution, compare the adopted mixture with an equal-weight mixture of the **same revised trees**:
 
-$$
-\Delta\operatorname{CRPS}=\operatorname{CRPS}(A_w)
--\operatorname{CRPS}(A_{0.5})
-$$
+```math
+\Delta\mathrm{CRPS}=\mathrm{CRPS}(A_w)
+-\mathrm{CRPS}(A_{0.5})
+```
 
 Negative values favor the chosen weight. This comparison does not measure the separate value of adjudication or research.
 
@@ -327,16 +327,16 @@ Hermes sits alongside this chain as its coordinator: it monitors schedules, repo
 
 | Symbol / setting | Meaning | Public snapshot / newer upstream |
 | --- | --- | --- |
-| $T$ | Valuation horizon | 15 trading sessions by default |
-| $s_s$ / $\sigma_{\mathrm{ref}}$ | Symbol scale / shared utility scale | ATR proxy / 0.08 |
-| $c_{\mathrm{bps}}$ / $c$ | Cost in bp / decimal return | Divide bp by 10,000 before payoff calculation |
-| $w$ / $t$ | Mixture weight / tilt | $t=2w-1$ |
-| $S_{\mathrm{ref}}$ | Gain/loss balance score | 0–100; not a probability or allocation |
-| $d$ / $x$ | Signed deviation / participation size | $x=2|d|$; not account weight |
-| $\gamma$ / $\kappa$ | Risk preference / mean confidence | 6.25 / 0.33; declared conventions |
-| $h$ | CE tie threshold | 0.0005 in public; 0.000125 with a hold gate upstream |
-| $a$ / 0.06 | Stance sign / tilt in tree-SD units | New upstream simple-card mechanism |
-| $B$ | Forecast evaluation baseline | Public ATR three-point; upstream research IV bell |
+| $`T`$ | Valuation horizon | 15 trading sessions by default |
+| $`s_s`$ / $`\sigma_{\mathrm{ref}}`$ | Symbol scale / shared utility scale | ATR proxy / 0.08 |
+| $`c_{\mathrm{bps}}`$ / $`c`$ | Cost in bp / decimal return | Divide bp by 10,000 before payoff calculation |
+| $`w`$ / $`t`$ | Mixture weight / tilt | $`t=2w-1`$ |
+| $`S_{\mathrm{ref}}`$ | Gain/loss balance score | 0–100; not a probability or allocation |
+| $`d`$ / $`x`$ | Signed deviation / participation size | $`x=2\lvert d\rvert`$; not account weight |
+| $`\gamma`$ / $`\kappa`$ | Risk preference / mean confidence | 6.25 / 0.33; declared conventions |
+| $`h`$ | CE tie threshold | 0.0005 in public; 0.000125 with a hold gate upstream |
+| $`a`$ / 0.06 | Stance sign / tilt in tree-SD units | New upstream simple-card mechanism |
+| $`B`$ | Forecast evaluation baseline | Public ATR three-point; upstream research IV bell |
 
 Parameters express preferences, provisional mechanisms or choices informed by experiments. They are not universal constants or established out-of-sample calibrations. Each session freezes its own settings, so historical reports must be read against their own snapshots.
 
