@@ -28,6 +28,14 @@ The planned setup experience is to let **Codex or Claude Code initialize the pro
 
 [Data](#the-data-foundation) · [Debate, tasks & evidence](#the-hearing-debate-tasks-and-evidence) · [Pricing & plans](#from-events-to-prices-and-plans) · [BP / drills](#drill-plan)
 
+## The decision chain at a glance
+
+[![Six layers: evidence, debate, pricing, utility, drills, and a separate personal portfolio layer](images/decision-chain-en.png)](docs/theory-and-formulas.md)
+
+**LLMs judge. Code computes. Drills test.** Evidence becomes competing scenarios; their mixture becomes a forecast; risk and costs turn that forecast into a comparable action. Historical drills check whether each mechanism earns its place. Personal portfolio decisions sit downstream of the public dashboard.
+
+The [Theory & Formulas handbook](docs/theory-and-formulas.md) explains each layer through its purpose, formula and interpretation. It follows the December 2 design and marks newer upstream mechanisms separately from the November 26 public code snapshot. [中文手册](docs/theory-and-formulas.zh-CN.md).
+
 ## A hearing with a research team
 
 ![Two advocates, an arbiter, and a neutral research workbench sharing evidence](images/hearing-research-en.png)
@@ -198,6 +206,8 @@ Rules combine plain-language explanations with quantitative formulas or models. 
 
 ## Further reading
 
+[Theory & Formulas](docs/theory-and-formulas.md) is the reader's guide to the decision chain, quantitative models and their limits.
+
 [Design Philosophy](docs/design-philosophy.md) is an ongoing series of short field notes: discoveries, experiments, and stories behind the design. The [gallery](docs/screenshots.md) shows the current interface, [README-v1](README-v1.md) documents the archived implementation, and [Archive & easter eggs](#easter-eggs) collects earlier milestones.
 
 ---
@@ -229,6 +239,14 @@ Equipoise 是一个基于大语言模型的量化市场研究框架。参与判�
 | 监测与工作实例协调 | [Hermes 说明](HERMES.md) · [值班协议](orchestration/duty.md) |
 
 [数据底座](#数据底座) · [辩论任务与证据](#听证辩论任务与证据) · [事件到定价](#从事件到定价再到操作) · [BP／演习](#drill-plan-zh)
+
+## 一张图看懂决策链
+
+[![六层决策链：证据、辩论、定价、效用、演习，以及独立的个人组合层](images/decision-chain-en.png)](docs/theory-and-formulas.zh-CN.md)
+
+**LLM 作判断，代码做计算，演习来检验。** 证据形成相互竞争的情景，混合分布形成预测，风险与成本再把预测换算成可比较的操作。历史演习检验每项机制是否值得保留，个人调仓则位于公共看板的下游。
+
+[《理论与公式手册》](docs/theory-and-formulas.zh-CN.md)逐层解释为什么需要这一步、公式怎么算、结果怎样读。内容参考 12 月 2 日的设计，并标明哪些是晚于 11 月 26 日公开代码快照的新机制。[English handbook](docs/theory-and-formulas.md)。
 
 ## 一场带着研究团队的听证
 
@@ -399,6 +417,8 @@ Reaper 不必预测下跌，Arbiter 也不必各打五十大板。没有依据�
 规则由解释与量化公式、模型共同构成。说明适用前提与范围，让参考值有来由，也让有依据的偏离可以被讨论和检查。阈值是带理由的锚点，不是盲从的开关。
 
 ## 延伸阅读
+
+[理论与公式手册](docs/theory-and-formulas.zh-CN.md)按决策链解释模型、公式与适用边界，适合想进一步理解原理的读者。
 
 更多发现、实验与趣闻放在 [设计哲学](docs/design-philosophy.md)：一组持续更新、前后相接的短札。[截图画廊](docs/screenshots.md) 展示现有界面，[README-v1](README-v1.md) 则记录存档实现。
 

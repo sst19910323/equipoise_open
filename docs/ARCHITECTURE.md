@@ -1,5 +1,7 @@
 # Source map
 
+For a reader-oriented explanation of the decision chain before exploring the code, see [Theory & Formulas](theory-and-formulas.md) / [理论与公式手册](theory-and-formulas.zh-CN.md).
+
 The shared content has one authoritative version. Codex and Claude Code differ in their execution adapters, not in the research rules they receive.
 
 | Layer | Location | Purpose |

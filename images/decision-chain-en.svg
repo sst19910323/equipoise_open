@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280" role="img" aria-labelledby="title desc">
+  <title id="title">How Equipoise thinks: the decision chain</title>
+  <desc id="desc">Evidence feeds adversarial debate, distribution synthesis and utility-based actions. Historical drills test the chain and feed findings back into it. Hermes coordinates research. Personal portfolio decisions belong to a separate private downstream layer. New upstream mechanisms and research baselines are marked.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5e7c71"/></marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #213b34; }
+      .kicker { font-size: 18px; letter-spacing: 2.5px; font-weight: 700; fill: #5e7c71; }
+      .title { font-size: 52px; font-weight: 700; letter-spacing: -1px; }
+      .sub { font-size: 24px; fill: #536961; }
+      .label { font-size: 26px; font-weight: 700; }
+      .body { font-size: 23px; }
+      .small { font-size: 20px; fill: #536961; }
+      .formula { font-family: Cambria, 'Times New Roman', serif; font-size: 29px; fill: #254f41; }
+      .number { font-size: 24px; font-weight: 700; fill: #fffdf7; text-anchor: middle; }
+      .tag { font-size: 17px; font-weight: 700; fill: #886138; letter-spacing: .5px; }
+      .card { fill: #fffdf8; stroke: #cbd5cb; stroke-width: 1.5; }
+      .line { fill: none; stroke: #5e7c71; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="1280" fill="#f3f0e7"/>
+  <text x="70" y="61" class="kicker">EQUIPOISE / THEORY &amp; FORMULAS</text>
+  <text x="70" y="124" class="title">How Equipoise thinks</text>
+  <text x="70" y="169" class="sub">What happened? What could happen? Is acting worth it?</text>
+  <path d="M70 197H1530" stroke="#b7c6bb" stroke-width="2"/>
+
+  <rect x="100" y="224" width="1000" height="142" rx="16" class="card"/>
+  <circle cx="145" cy="262" r="22" fill="#355b4d"/><text x="145" y="270" class="number">1</text>
+  <text x="185" y="271" class="label">EVIDENCE &amp; SCALE</text>
+  <text x="130" y="313" class="body">Prices · fundamentals · events · macro → a dated, shared snapshot</text>
+  <text x="130" y="345" class="small">Freeze the evidence. Establish volatility and transaction-cost references.</text>
+  <path d="M600 367V396" class="line"/>
+
+  <rect x="100" y="400" width="1000" height="164" rx="16" class="card"/>
+  <circle cx="145" cy="438" r="22" fill="#355b4d"/><text x="145" y="446" class="number">2</text>
+  <text x="185" y="447" class="label">DEBATE &amp; SYNTHESIS</text>
+  <text x="130" y="490" class="body">Zealot ↔ Reaper → evidence-backed adjudication</text>
+  <text x="130" y="522" class="small">Challenges become Tasks; neutral research returns as Evidence.</text>
+  <text x="130" y="549" class="small">Revise both trees through executable effects. Preserve probability.</text>
+  <path d="M600 565V594" class="line"/>
+
+  <rect x="100" y="598" width="1000" height="164" rx="16" class="card"/>
+  <circle cx="145" cy="636" r="22" fill="#355b4d"/><text x="145" y="644" class="number">3</text>
+  <text x="185" y="645" class="label">PRICING &amp; REFERENCES</text>
+  <text x="130" y="690" class="formula">A = w Z′ + (1 − w) R′</text>
+  <text x="565" y="690" class="body">Mix probabilities, not prices.</text>
+  <text x="130" y="722" class="small">Derive the score from expected gains and losses. Keep uncertainty visible.</text>
+  <text x="130" y="749" class="small">Research benchmark: can AI improve on an option-width bell?</text>
+  <path d="M600 763V792" class="line"/>
+
+  <rect x="100" y="796" width="1000" height="164" rx="16" class="card"/>
+  <circle cx="145" cy="834" r="22" fill="#355b4d"/><text x="145" y="842" class="number">4</text>
+  <text x="185" y="843" class="label">UTILITY &amp; ACTION</text>
+  <text x="130" y="886" class="body">Risk + costs + certainty equivalent → add / reduce / hold</text>
+  <text x="130" y="918" class="small">Standardized participation size, independent of anyone's holdings.</text>
+  <text x="130" y="945" class="small">New upstream: a quiet band, soft sizing, and a thesis-driven simple card.</text>
+  <path d="M600 961V990" class="line"/>
+
+  <rect x="100" y="994" width="1000" height="148" rx="16" fill="#e1ebdf" stroke="#a9bcaa" stroke-width="1.5"/>
+  <circle cx="145" cy="1032" r="22" fill="#355b4d"/><text x="145" y="1040" class="number">5</text>
+  <text x="185" y="1041" class="label">DRILLS &amp; POSTCHECK</text>
+  <text x="130" y="1083" class="body">Freeze past information → run research → reveal held-out outcomes</text>
+  <text x="130" y="1117" class="small">CRPS · baseline comparisons · repeated runs · different market periods</text>
+  <path d="M100 1068H54V295H96" class="line"/>
+
+  <rect x="1150" y="224" width="380" height="332" rx="16" fill="#e5ece7"/>
+  <text x="1180" y="271" class="label">HERMES</text>
+  <text x="1180" y="305" class="tag">COORDINATION</text>
+  <text x="1180" y="350" class="body">Watch events, price drift</text>
+  <text x="1180" y="381" class="body">and broker availability.</text>
+  <text x="1180" y="426" class="body">Wake agents to refresh</text>
+  <text x="1180" y="457" class="body">data or consider a run.</text>
+  <text x="1180" y="510" class="small">Codex decides what to run.</text>
+  <path d="M1150 295H1105" class="line"/>
+
+  <rect x="1150" y="598" width="380" height="544" rx="16" fill="#eee8dc" stroke="#bbad94" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <circle cx="1195" cy="636" r="22" fill="#857355"/><text x="1195" y="644" class="number">6</text>
+  <text x="1232" y="645" class="label">PORTFOLIO</text>
+  <text x="1180" y="687" class="tag">PRIVATE / DEVELOPING</text>
+  <text x="1180" y="735" class="body">A separate downstream</text>
+  <text x="1180" y="766" class="body">layer reads the reports</text>
+  <text x="1180" y="797" class="body">alongside real holdings.</text>
+  <path d="M1100 877H1145" class="line"/>
+  <text x="1180" y="889" class="body">Personal circumstances</text>
+  <text x="1180" y="920" class="body">→ a rebalancing plan.</text>
+  <path d="M1180 959H1500" stroke="#c6bca9"/>
+  <text x="1180" y="1004" class="small">Public reports are neutral.</text>
+  <text x="1180" y="1037" class="small">Account decisions depend</text>
+  <text x="1180" y="1067" class="small">on the individual.</text>
+  <text x="1180" y="1110" class="tag">OUTSIDE THE PUBLIC RELEASE</text>
+
+  <text x="100" y="1191" class="label">LLMs judge. Code computes. Drills test.</text>
+  <text x="100" y="1230" class="small">Design guide: Dec 2, 2026 · Public code snapshot: Nov 26 · Details and status in the bilingual handbook</text>
+</svg>

@@ -2,6 +2,8 @@
 
 The public repository now contains the research source exported from main-project commit `1d217213b2c31dab28b0413be91d3389d43982bd`. It is a selected source export, without the private repository's Git history. The [file manifest](source-manifest.json) records source and published hashes and public adaptations.
 
+The [bilingual Theory & Formulas handbook](theory-and-formulas.md), added December 4, explains the December 2 upstream design. It labels later action mechanisms and research proposals explicitly; this documentation update does not advance the code snapshot or its manifest.
+
 ## Included
 
 - Current shared rules, model manuals, output contracts, Codex and Claude Code adapters and generated role files.
