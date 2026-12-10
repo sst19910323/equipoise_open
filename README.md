@@ -452,7 +452,7 @@ The project once went by **Apex Quant / Apex Parliament**. It became **Equipoise
 | Jun 22 · 6 月 22 日 | **Postcheck (BP) begins.** Once a report’s forecast window closed, the system could score its calls against the market and trace a miss back to the debate. | **复盘计划（BP）启动。** 报告的预测期限一到，就能用实际行情给当时的判断打分，再回到辩论记录里查错。 |
 | Jul 18 · 7 月 18 日 | The author’s main GitHub account was taken over. Maintenance continued on a second account. | 作者的 GitHub 大号被盗，项目随后转到小号继续维护。 |
 | Nov 7 · 11 月 7 日 | **Historical drills begin.** The team reopened a past case with only the evidence available that day and watched how the agents reached their decisions. [Original drill plan](docs/design/drill/DRILL-PLAN-SEED-2026-11-07.md) | **历史演习立项。** 把材料冻结在当时，让辩手重跑一场，观察判断究竟在哪一步改变。[演习计划原稿](docs/design/drill/DRILL-PLAN-SEED-2026-11-07.md) |
-| Nov 25 · 11 月 25 日 | **Back on the main account.** With access restored, the original Apex Parliament repository carried on as Equipoise Open. [Return recorded in the README](https://github.com/sst19910323/equipoise_open/commit/a73963a) | **公开仓库回到大号。** 找回账号后，原来的 Apex Parliament 仓库改名为 Equipoise Open，小号期间的更新也同步了回来。 |
+| Nov 25 · 11 月 25 日 | **Back on the main account.** With access restored, the original Apex Parliament repository carried on as Equipoise Open. | **公开仓库回到大号。** 找回账号后，原来的 Apex Parliament 仓库改名为 Equipoise Open，小号期间的更新也同步了回来。 |
 
 **First drill, November 7–9, 2026 / 首期演习过程图**
 
