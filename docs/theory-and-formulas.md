@@ -4,7 +4,7 @@
 
 **From evidence to a probability distribution, from a distribution to an action—and back to evidence.**
 
-This handbook explains what each layer is for, how its main formulas work, and how to read the result. It follows the main project's December 2, 2026 handbook, with mathematical clarifications and a public reading path added on December 4. The [public code snapshot](source-snapshot.md) is dated November 26; later mechanisms and research proposals are identified below.
+This handbook explains what each layer is for, how its main formulas work, and how to read the result. It follows the main project's December 2, 2026 handbook, with mathematical clarifications and a public reading path added on December 4 and a December 10 update on action cards and opening-distribution drills. The [public code snapshot](source-snapshot.md) is dated November 26; later mechanisms and research proposals are identified below.
 
 ## 1. The map: six layers, one decision chain
 
@@ -88,7 +88,7 @@ For any event $`B`$, its probability in the mixture lies between the two source 
 
 Equal weighting, $`w=0.5`$, preserves both distributions. It does not average their prices into a single middle outcome: two peaks or a disputed tail can remain visible. The directional tilt $`t=2w-1`$ ranges from −1 to +1; the rule corpus requires named claim/evidence support when $`|t|>0.5`$.
 
-The envelope constrains the mixture's probability assignments. It neither proves calibration nor bounds every nonlinear statistic, such as variance, between the two source values. The newer stance mechanism in section 6 also adds a separate arbiter judgment for the simple action card.
+The envelope constrains the mixture's probability assignments. It neither proves calibration nor bounds every nonlinear statistic, such as variance, between the two source values. Section 6 shows how both action cards now read the adopted distribution.
 
 ### What does the 0–100 score mean?
 
@@ -143,6 +143,12 @@ q_m\geq0,\quad\sum_mq_m=1
 ```
 
 Here $`\Phi`$ is the standard normal CDF. The outcomes are mutually exclusive and collectively exhaustive; $`q_m`$ is an outcome probability, $`\delta_m`$ its conditional mean return and $`\sigma_m`$ its residual uncertainty. This separates an event hypothesis from ordinary price noise. It must also avoid counting event uncertainty twice when IV already reflects the catalyst. Catalyst mixtures and repeated-sample aggregation remain research directions requiring drills.
+
+### An opening distribution under test
+
+Earlier opening material supplied probabilities for five return buckets. Even after finding fresh evidence, debaters tended to shift only a little mass between buckets and leave the center near the current quote. The experimental opening removes those preset masses. Each side first states how much of each claim remains unpriced, then gives expected and counterfactual closes at session five and the terminal horizon before building its tree.
+
+The first openings reflected the filed views in their trees, but fifteen-session centers remained near zero. On repeated runs some cases still changed short-term direction. The next checks compare each tree with its filed view and measure how often the action changes on cases with no new event. As of December 10 this design is in drills.
 
 ### A slower reference has a different job
 
@@ -215,56 +221,19 @@ For small risks, the second-order approximation is:
 
 It is exact for normally distributed linear payoffs without costs or binding constraints. The inverse-variance sizing resembles mean–variance and small-return Kelly reasoning, but exponential utility is not log utility: $`\gamma=6.25`$ does not generally make this system “one-sixth Kelly.” Also distinguish the signed coordinate $`d`$ from displayed size $`x=2|d|`$.
 
-## 6. New upstream actions: a quiet band and two views
+## 6. One scenario tree, two horizons
 
-**These December 1–2 mechanisms postdate the public code snapshot.** They explain the main project's newer design, rather than changing the behavior of the code bundled here.
+Suppose selling pressure lasts three sessions, but an order recovery lifts earnings expectations by session fifteen. The same tree can support a temporary reduction and a higher monthly target. The report keeps the narrative path so readers can see what is expected to change between those dates.
 
-### Hold when the advantage is too small
+The December 9 `top_link` mechanism takes each path’s closing price at the same session and weights the resulting returns by probability. The **monthly card** uses terminal returns (normally session 15) to set a target in standard units, with 0.5 as neutral. The **short card** uses the horizon set at the end of round one (2–10 sessions, default 5). It can add or trim now and reverse that adjustment at the horizon close. If any positive-probability path lacks an explicitly supplied close for that session, the report can still show an estimated range, but the short card passes. The report also records when costs absorb the expected advantage.
 
-The newer comparison includes neutral holding in the tie band. With $`h=0.000125`$:
+### Why did the five-session card size too large?
 
-```math
-\mathrm{CE}_{\mathrm{best}}\leq h\quad\Longrightarrow\quad\text{hold}
-```
+The first implementation cancelled the horizon factor when normalizing payoffs. In a fee-free example below the size cap, the same edge measured in the asset’s own volatility produced roughly 1.73 times as much exposure at five sessions as at fifteen. The corrected rule takes the asset’s fifteen-session reference scale `s₁₅` and uses `sₕ = s₁₅ × √(h/15)` at session `h`. Utility scales payoffs by the fixed common reference divided by `sₕ`. Identical standardized return distributions then give equal sizes at zero cost. In practice the short card charges for entry and exit, while the monthly target incurs one transaction. [Calculation](../scripts/top_link.py) · [Worked regression cases](../scripts/test_top_link_ruler.py)
 
-This threshold is in normalized CE units, not a raw stock-return hurdle. The public snapshot has $`h=0.0005`$ as an action tie tolerance and does not contain the newer `neutral_in_tie` gate. Identical parameter names do not imply identical decision rules.
+### Reading reports across versions
 
-The newer candidate set answers the present question—add now, reduce now, or hold. Conditional breakout/pullback entries are excluded; reaching a relevant level is a reason to reassess. A stop attached to an immediate action is a separate issue.
-
-### Cross the threshold gently
-
-For an action that survives comparison, the newer sizing rule applies:
-
-```math
-x_{\mathrm{reported}}=x_{\mathrm{selected}}
-\left(1-\sqrt{\frac{h}{\mathrm{CE}_{\mathrm{best}}}}\right),
-\qquad\mathrm{CE}_{\mathrm{best}}>h
-```
-
-Here $`x_{\mathrm{selected}}`$ is the selected action's size before this adjustment; the denominator uses the best eligible action's CE. Just above the threshold, participation is small. At $`\mathrm{CE}_{\mathrm{best}}=4h`$, the multiplier is 0.5.
-
-The intuition comes from the unconstrained quadratic approximation, where optimal CE grows with the square of the mean edge. Subtracting the threshold-equivalent edge gives this multiplier. Applying it to discrete, bounded, cost-bearing strategies is a deliberate sizing convention, not an exact solution to every transaction-cost problem. It smooths the sizing gate but cannot eliminate every discontinuity in strategy selection.
-
-### Short-term paths and the holding thesis
-
-The full card retains the scenario tree's directional mean, confidence shrinkage and path/stop calculations. The simple card—the slower, monthly line—uses an adjudicated holding-thesis stance:
-
-| Stance | Meaning | Sign $`a`$ |
-| --- | --- | --- |
-| Reinforced | Evidence strengthens the holding thesis | +1 |
-| Intact | The thesis remains intact | 0 |
-| Impaired | Evidence weakens the holding thesis | −1 |
-| Insufficient | Evidence is insufficient to judge | 0 |
-
-Both reinforcement and impairment require evidence under symmetric standards. On the simple route, filled path returns are re-centered and shifted:
-
-```math
-r'_i=r_i-\bar r_{\mathrm{filled}}+a\,(0.06\,\sigma_{\mathrm{tree}})
-```
-
-Here $`\sigma_{\mathrm{tree}}`$ is the terminal-return standard deviation. This transformation replaces ordinary mean shrinkage on that route; it is not followed by another multiplication by 0.33. Costs, CE and the soft sizing rule still apply. The published tree and composite score remain unchanged.
-
-The 0.06 coefficient is a provisional mapping from an evidence judgment to participation. It does not establish that stance predicts returns or guarantee a particular size across all distributions. That question belongs in the next drills and postchecks.
+New sessions carry `odds.top_link` in their frozen settings. Its `ruler: own_sd` key identifies the corrected scale. Earlier top-link sessions retain their original arithmetic. On a new report, `short_horizon` gives the chosen horizon and reason, `short_view` gives direction, score and the 20th–80th percentile range of closes, and `execution_card.expiry_sessions` gives the duration of an active trade. The monthly target is `operation_simple.q_star`. The report expresses `mentality` as a weighted list. Historical reports may instead use the December 2 stance-driven simple card or the December 6 `complex_swing` five-session contract with profit and stop levels.
 
 ## 7. Drills & postcheck: make improvement observable
 
@@ -334,12 +303,12 @@ Hermes sits alongside this chain as its coordinator: it monitors schedules, repo
 | $`S_{\mathrm{ref}}`$ | Gain/loss balance score | 0–100; not a probability or allocation |
 | $`d`$ / $`x`$ | Signed deviation / participation size | $`x=2\lvert d\rvert`$; not account weight |
 | $`\gamma`$ / $`\kappa`$ | Risk preference / mean confidence | 6.25 / 0.33; declared conventions |
-| $`h`$ | CE tie threshold | 0.0005 in public; 0.000125 with a hold gate upstream |
-| $`a`$ / 0.06 | Stance sign / tilt in tree-SD units | New upstream simple-card mechanism |
+| `short_horizon.h` | Short horizon | 2–10 sessions, default 5 |
+| `top_link.ruler` | Sizing scale | `own_sd` scales to the asset and horizon |
 | $`B`$ | Forecast evaluation baseline | Public ATR three-point; upstream research IV bell |
 
 Parameters express preferences, provisional mechanisms or choices informed by experiments. They are not universal constants or established out-of-sample calibrations. Each session freezes its own settings, so historical reports must be read against their own snapshots.
 
 For the implementation, start with [odds and utility calculations](../scripts/odds_model.py), [parameters](../config/odds.yaml), [scenario replay](../scripts/scenario_replay.py), [the rule corpus](../prompts/agent/principles.md) and [the source map](ARCHITECTURE.md). For the stories behind the rules, read the short installments in [Design Philosophy](design-philosophy.md).
 
-*Editorial basis: the main project's nine-page Theory & Formulas handbook dated December 2, 2026; formulas checked against the public snapshot and the December 2 upstream source. This reader's guide explains the design; the canonical rule corpus and each session's frozen parameters govern execution.*
+*Editorial basis: the main project's nine-page Theory & Formulas handbook dated December 2, 2026; formulas checked against the public snapshot and upstream source through December 9. This reader's guide explains the design; the canonical rule corpus and each session's frozen parameters govern execution.*

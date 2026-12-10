@@ -51,9 +51,9 @@
   <rect x="100" y="796" width="1000" height="164" rx="16" class="card"/>
   <circle cx="145" cy="834" r="22" fill="#355b4d"/><text x="145" y="842" class="number">4</text>
   <text x="185" y="843" class="label">UTILITY &amp; ACTION</text>
-  <text x="130" y="886" class="body">Risk + costs + certainty equivalent → add / reduce / hold</text>
+  <text x="130" y="886" class="body">One tree → a monthly target and a temporary trade</text>
   <text x="130" y="918" class="small">Standardized participation size, independent of anyone's holdings.</text>
-  <text x="130" y="945" class="small">New upstream: a quiet band, soft sizing, and a thesis-driven simple card.</text>
+  <text x="130" y="945" class="small">Short trade: add or trim now, then reverse at the horizon close.</text>
   <path d="M600 961V990" class="line"/>
 
   <rect x="100" y="994" width="1000" height="148" rx="16" fill="#e1ebdf" stroke="#a9bcaa" stroke-width="1.5"/>
@@ -90,5 +90,5 @@
   <text x="1180" y="1110" class="tag">OUTSIDE THE PUBLIC RELEASE</text>
 
   <text x="100" y="1191" class="label">LLMs judge. Code computes. Drills test.</text>
-  <text x="100" y="1230" class="small">Design guide: Dec 2, 2026 · Public code snapshot: Nov 26 · Details and status in the bilingual handbook</text>
+  <text x="100" y="1230" class="small">Design guide: Dec 9, 2026 · Public code snapshot: Nov 26 · Details and status in the bilingual handbook</text>
 </svg>

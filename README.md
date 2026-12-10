@@ -34,7 +34,7 @@ The planned setup experience is to let **Codex or Claude Code initialize the pro
 
 **LLMs judge. Code computes. Drills test.** Evidence becomes competing scenarios; their mixture becomes a forecast; risk and costs turn that forecast into a comparable action. Historical drills check whether each mechanism earns its place. Personal portfolio decisions sit downstream of the public dashboard.
 
-The [Theory & Formulas handbook](docs/theory-and-formulas.md) explains each layer through its purpose, formula and interpretation. It follows the December 2 design and marks newer upstream mechanisms separately from the November 26 public code snapshot. [中文手册](docs/theory-and-formulas.zh-CN.md).
+The [Theory & Formulas handbook](docs/theory-and-formulas.md) explains each layer through its purpose, formula and interpretation. It covers the December 9 action cards and the opening-distribution experiment and marks newer upstream mechanisms separately from the November 26 public code snapshot. [中文手册](docs/theory-and-formulas.zh-CN.md).
 
 ## A hearing with a research team
 
@@ -119,14 +119,11 @@ A simple lookup stays simple. A larger task should state the issue it is meant t
 
 > **Illustrative case—not a recorded run.** A company raises its guidance. The shared material aligns the new guidance with the earlier forecast, reporting basis, pre-event move, and sector context. Zealot argues that expectations still have room to rise; Reaper asks whether the market has already paid for that improvement. The prior rally alone does not settle the issue. The useful work is identifying what is new, how it reaches earnings or valuation, and what would invalidate the interpretation.
 
-Each asset's report then connects its scenarios to two **alternative** plans:
+Both action cards now read the same scenario tree. The monthly card gives a target exposure from the terminal distribution. The short card reads the distribution at a specified session, five by default. It can add or reduce exposure now and reverse the adjustment at that session’s close. The written price path explains why the two horizons may point in different directions. [How the cards are calculated](docs/theory-and-formulas.md)
 
-- **Terminal:** evaluate the position at its target horizon.
-- **Path-dependent:** specify the conditions along the way that would change the action.
+![Earlier dashboard showing two plans and downside protection](images/screenshots/decision-cards-unh-en.png)
 
-![Two alternative plans and a downside-protection assessment](images/screenshots/decision-cards-unh-en.png)
-
-*Choose between the two plans; they are not sequential steps or positions to add together. Downside protection is assessed for its own instrument or risk lens. These are research outputs, not automatically placed orders.*
+*An earlier version of the dashboard, showing how a reader could inspect the plans alongside downside protection.*
 
 **Holding and waiting are operations too.** They need reasons, a time or condition to revisit, and an account of what happens if the hoped-for change never arrives.
 
@@ -246,7 +243,7 @@ Equipoise 是一个基于大语言模型的量化市场研究框架。参与判�
 
 **LLM 作判断，代码做计算，演习来检验。** 证据形成相互竞争的情景，混合分布形成预测，风险与成本再把预测换算成可比较的操作。历史演习检验每项机制是否值得保留，个人调仓则位于公共看板的下游。
 
-[《理论与公式手册》](docs/theory-and-formulas.zh-CN.md)逐层解释为什么需要这一步、公式怎么算、结果怎样读。内容参考 12 月 2 日的设计，并标明哪些是晚于 11 月 26 日公开代码快照的新机制。[English handbook](docs/theory-and-formulas.md)。
+[《理论与公式手册》](docs/theory-and-formulas.zh-CN.md)逐层解释为什么需要这一步、公式怎么算、结果怎样读。手册已更新到 12 月 9 日的操作卡，也说明了正在演习的开场分布，并标明哪些是晚于 11 月 26 日公开代码快照的新机制。[English handbook](docs/theory-and-formulas.md)。
 
 ## 一场带着研究团队的听证
 
@@ -331,14 +328,11 @@ Reaper 不必预测下跌，Arbiter 也不必各打五十大板。没有依据�
 
 > **概念示意，非实际运行记录。** 一家公司上调指引。共享材料先把新指引、原有预期、报告口径、事件前走势与行业背景对齐。Zealot 认为预期还有上修空间，Reaper 追问市场是否早已为这种改善付过钱。此前涨过，并不能独自回答这个问题；真正要查的是新增了什么、怎样传导到盈利或估值，以及什么证据会推翻当前解释。
 
-每个标的的报告，再把情景连接到两套**备选**方案：
+两张操作卡读同一棵情景树。月线卡取终值分布，给出目标仓位。短线卡读指定交易日的分布，默认第 5 日，可以现在加仓或减仓，到期收盘撤回这次调整。两张卡方向不同时，报告保留的价格路径能解释中间预计会发生什么。[操作卡的计算方法](docs/theory-and-formulas.zh-CN.md)
 
-- **终局型**：在目标期限上评估仓位。
-- **路径依赖型**：说明途中哪些条件会改变行动。
+![旧版看板并列展示操作方案与下行保护](images/screenshots/decision-cards-unh-zh.png)
 
-![两套备选方案与下行保护评估](images/screenshots/decision-cards-unh-zh.png)
-
-*两套方案供择一使用，不是前后步骤，也不叠加仓位。下行保护按自己的工具或风险视角评估。这些都是研究输出，不会据此自动下单。*
+*早期版本的看板。读者可以在同一页查看操作方案和下行保护判断。*
 
 **持有与等待也是操作。** 同样需要理由、复查的时间或条件，以及“等不来怎么办”的安排。
 
