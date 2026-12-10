@@ -445,7 +445,7 @@ The project once went by **Apex Quant / Apex Parliament**. It became **Equipoise
 
 **Historical timeline / 历史时间线**
 
-![An archived timeline of earlier versions, through October 2026](images/timeline-v3.png)
+![Equipoise project timeline from October 2025 to November 2026, including postcheck, the first historical drills and the return to the main GitHub account](images/timeline-v4.png)
 
 | 2026 | Project milestones | 项目大事记 |
 | --- | --- | --- |
